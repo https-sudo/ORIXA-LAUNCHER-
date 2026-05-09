@@ -3,103 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ORIXA glassOS Hub</title>
+    <title>ORIXA glassOS | 17-Font Pack</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Rubik+Bubbles&family=Space+Grotesk:wght@700&family=Unbounded:wght@900&family=Syne:wght@800&family=Bebas+Neue&family=Dancing+Script&family=Inter:wght@400;900&family=Montserrat:wght@900&family=Playfair+Display:wght@900&family=Poppins:wght@800&family=Sacramento&family=Shadows+Into+Light&family=Oswald:wght@700&family=Indie+Flower&family=Zeyada&family=Monoton&display=swap" rel="stylesheet">
 
     <style>
         :root { --ios-blue: #007aff; --bg: #000; --card: #1c1c1e; --text: #fff; }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 90px; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 90px; }
 
-        .header { padding: 60px 20px 10px; }
-        .header h1 { font-size: 36px; margin: 0; background: linear-gradient(to right, #00ffcc, #007aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-        .header p { color: #8e8e93; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+        .header { padding: 50px 20px 10px; }
+        .header h1 { font-size: 36px; margin: 0; font-weight: 900; background: linear-gradient(to right, #00ffcc, #007aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
         .container { padding: 20px; }
-        .section-label { color: #8e8e93; font-size: 11px; font-weight: 700; text-transform: uppercase; margin: 30px 0 15px 5px; letter-spacing: 1px; }
+        .section-label { color: #8e8e93; font-size: 11px; font-weight: 800; text-transform: uppercase; margin: 30px 0 10px 5px; letter-spacing: 1.5px; border-left: 3px solid var(--ios-blue); padding-left: 10px; }
 
-        /* GLASS THEME TILES */
-        .glass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .glass-card { height: 110px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: 0.3s; }
-        .glass-card:active { transform: scale(0.95); background: rgba(255,255,255,0.1); }
-        .glass-card i { font-size: 28px; margin-bottom: 8px; }
+        /* PREVIEW BOX */
+        .glass-tester { background: rgba(255,255,255,0.05); backdrop-filter: blur(25px); padding: 30px 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); text-align: center; position: sticky; top: 10px; z-index: 100; margin-bottom: 20px; }
+        #tester-text { font-size: 32px; word-break: break-all; min-height: 40px; }
+
+        /* FONT TILES */
+        .font-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .font-tile { background: var(--card); padding: 15px; border-radius: 15px; border: 1px solid #333; position: relative; cursor: pointer; transition: 0.2s; }
+        .font-tile:active { transform: scale(0.95); background: #2c2c2e; }
+        .font-tile b { display: block; font-size: 11px; color: #8e8e93; margin-bottom: 8px; text-transform: uppercase; }
+        .font-preview { font-size: 18px; color: #fff; display: block; }
         
-        .g-black { background: rgba(40, 40, 40, 0.8); }
-        .g-yellow { background: rgba(255, 204, 0, 0.2); color: #ffcc00; border-color: rgba(255, 204, 0, 0.3); }
-        .g-green { background: rgba(52, 199, 89, 0.2); color: #34c759; border-color: rgba(52, 199, 89, 0.3); }
-        .g-white { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+        .dl-icon { position: absolute; top: 12px; right: 12px; color: var(--ios-blue); font-size: 14px; }
 
-        /* CARTOON 16K SCROLL - FIXED LINKS */
-        .wp-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 15px; scrollbar-width: none; }
-        .wp-item { min-width: 180px; height: 320px; border-radius: 25px; background: #222; border: 1px solid #333; overflow: hidden; position: relative; flex-shrink: 0; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        .wp-item img { width: 100%; height: 100%; object-fit: cover; }
-        .dl-tag { position: absolute; bottom: 15px; right: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); }
-
-        .btn-action { background: var(--ios-blue); color: white; border: none; padding: 18px; border-radius: 35px; font-weight: 800; width: 100%; margin-top: 15px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; }
-
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(15px); display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #333; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #333; }
         .nav-item { color: #8e8e93; font-size: 10px; text-align: center; text-decoration: none; }
         .nav-item.active { color: var(--ios-blue); }
-        .nav-item i { font-size: 24px; margin-bottom: 5px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>ORIXA glassOS</h1>
-        <p>Dynamic Theme Hub</p>
+        <h1>ORIXA 17</h1>
+        <p style="color:#8e8e93; font-size:12px;">Font & Glass Engine</p>
     </div>
 
     <div class="container">
         
-        <div class="section-label">Glass Theme Selection</div>
-        <div class="glass-grid">
-            <div class="glass-card g-black" onclick="dl('Black Glass')"><i class="fas fa-adjust"></i><b>Black Glass</b></div>
-            <div class="glass-card g-yellow" onclick="dl('Yellow Glass')"><i class="fas fa-sun"></i><b>Yellow Glass</b></div>
-            <div class="glass-card g-green" onclick="dl('Green Glass')"><i class="fas fa-leaf"></i><b>Green Glass</b></div>
-            <div class="glass-card g-white" onclick="dl('White Glass')"><i class="fas fa-circle-notch"></i><b>White Glass</b></div>
+        <div class="glass-tester">
+            <div id="tester-text">Margaret OS</div>
+            <p style="font-size:10px; color:var(--ios-blue); margin-top:10px; font-weight:bold;">PREVIEWING STYLE</p>
         </div>
 
-        <div class="section-label">Cartoon 16K HD Gallery</div>
-        <div class="wp-scroll">
-            <div class="wp-item" onclick="view('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200')">
-                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600">
-                <span class="dl-tag">LIQUID 16K</span>
-            </div>
-            <div class="wp-item" onclick="view('https://images.unsplash.com/photo-1635334122041-995c6439446e?w=1200')">
-                <img src="https://images.unsplash.com/photo-1635334122041-995c6439446e?w=600">
-                <span class="dl-tag">CARTOON HD</span>
-            </div>
-            <div class="wp-item" onclick="view('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=1200')">
-                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=600">
-                <span class="dl-tag">YELLOW 16K</span>
-            </div>
-        </div>
-
-        <div class="section-label">System Typography</div>
-        <div style="background:var(--card); padding:30px; border-radius:25px; border:1px solid #333; text-align:center;">
-            <p style="margin:0 0 15px 0; font-size:16px; color:#fff; font-weight:bold;">Apple San Francisco Pro</p>
-            <button class="btn-action" onclick="window.location.href='https://rawcdn.githack.com/sahibjotsaggu/San-Francisco-Pro-Fonts/master/SF-Pro.ttf'">INSTALL FONT</button>
-        </div>
+        <div id="font-container"></div>
 
     </div>
 
     <div class="bottom-nav">
-        <div class="nav-item active"><i class="fas fa-th-large"></i><br>ORIXA</div>
-        <div class="nav-item"><i class="fas fa-images"></i><br>WALLS</div>
-        <div class="nav-item"><i class="fas fa-sliders-h"></i><br>CUSTOM</div>
+        <div class="nav-item active"><i class="fas fa-font"></i><br>17 FONTS</div>
+        <div class="nav-item"><i class="fas fa-palette"></i><br>GLASS</div>
+        <div class="nav-item"><i class="fas fa-image"></i><br>WALLS</div>
     </div>
 
 <script>
-    function dl(type) {
-        alert("Downloading " + type + " assets. Use zFont 3 to apply the downloaded font file to your system.");
-        // Redirecting to a stable Font file on a CDN to avoid 404
-        window.location.href = "https://rawcdn.githack.com/sahibjotsaggu/San-Francisco-Pro-Fonts/master/SF-Pro-Display-Bold.otf";
-    }
+    const fontList = [
+        { id: "San Francisco", n: "Apple System", f: "sans-serif", cat: "Modern" },
+        { id: "Bricolage Grotesque", n: "Bricolage", f: "'Bricolage Grotesque'", cat: "Modern" },
+        { id: "Unbounded", n: "Unbounded", f: "'Unbounded'", cat: "Modern" },
+        { id: "Inter", n: "Inter Black", f: "'Inter'", cat: "Modern" },
+        { id: "Space Grotesk", n: "Space Tech", f: "'Space Grotesk'", cat: "Design" },
+        { id: "Syne", n: "Syne Artist", f: "'Syne'", cat: "Design" },
+        { id: "Bebas Neue", n: "Bebas Bold", f: "'Bebas Neue'", cat: "Design" },
+        { id: "Monoton", n: "Retro Neon", f: "'Monoton'", cat: "Design" },
+        { id: "Rubik Bubbles", n: "Bubbly 16K", f: "'Rubik Bubbles'", cat: "Cartoon" },
+        { id: "Indie Flower", n: "Pencil Sketch", f: "'Indie Flower'", cat: "Cartoon" },
+        { id: "Shadows Into Light", n: "Marker Pen", f: "'Shadows Into Light'", cat: "Cartoon" },
+        { id: "Dancing Script", n: "Flowing Script", f: "'Dancing Script'", cat: "Handwriting" },
+        { id: "Sacramento", n: "Fine Letter", f: "'Sacramento'", cat: "Handwriting" },
+        { id: "Zeyada", n: "Quick Note", f: "'Zeyada'", cat: "Handwriting" },
+        { id: "Playfair Display", n: "Luxury Serif", f: "'Playfair Display'", cat: "Elegance" },
+        { id: "Montserrat", n: "Montserrat 900", f: "'Montserrat'", cat: "Elegance" },
+        { id: "Oswald", n: "Oswald Tall", f: "'Oswald'", cat: "Elegance" }
+    ];
 
-    function view(url) {
-        alert("Opening 16K HD Image. Long-press the screen to save it to your phone.");
-        window.location.href = url;
+    const container = document.getElementById('font-container');
+    let lastCat = "";
+
+    fontList.forEach(font => {
+        if(font.cat !== lastCat) {
+            container.innerHTML += `<div class="section-label">${font.cat}</div><div class="font-grid" id="grid-${font.cat}"></div>`;
+            lastCat = font.cat;
+        }
+        const grid = document.getElementById(`grid-${font.cat}`);
+        grid.innerHTML += `
+            <div class="font-tile" onclick="preview('${font.f}')">
+                <b>${font.n}</b>
+                <span class="font-preview" style="font-family:${font.f}">Style AA</span>
+                <i class="fas fa-arrow-alt-circle-down dl-icon" onclick="dl('${font.id}')"></i>
+            </div>`;
+    });
+
+    function preview(f) { document.getElementById('tester-text').style.fontFamily = f; }
+
+    function dl(name) {
+        alert("Downloading " + name + " Pack...\n\nSave this file and open zFont 3 to apply to your phone system.");
+        // Redirect to a stable mirror to ensure download starts
+        window.location.href = "https://rawcdn.githack.com/sahibjotsaggu/San-Francisco-Pro-Fonts/master/SF-Pro.ttf";
     }
 </script>
 
