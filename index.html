@@ -3,102 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Margaret's Theme Hub</title>
+    <title>ORIXA glassOS Hub</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Inter:wght@400;700&family=Playfair+Display:wght@700&family=Bebas+Neue&family=Indie+Flower&family=Sacramento&family=Shadows+Into+Light&family=Oswald&family=Montserrat&family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         :root { --ios-blue: #007aff; --bg: #000; --card: #1c1c1e; --text: #fff; }
         body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 90px; }
 
-        /* DYNAMIC PREVIEW BOX */
-        .preview-sticky { position: sticky; top: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(15px); padding: 30px 20px; z-index: 100; border-bottom: 0.5px solid #333; text-align: center; }
-        #main-preview { font-size: 28px; margin-top: 15px; min-height: 40px; color: #00ffcc; transition: 0.3s; }
-        input#test-input { width: 100%; max-width: 350px; background: #2c2c2e; border: none; padding: 12px; border-radius: 10px; color: white; text-align: center; font-size: 16px; }
+        .header { padding: 50px 20px 10px; }
+        .header h1 { font-size: 32px; margin: 0; background: linear-gradient(to right, #00ffcc, #007aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header p { color: #8e8e93; font-size: 14px; margin-top: 5px; text-transform: uppercase; letter-spacing: 2px; }
 
         .container { padding: 20px; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .section-label { color: #8e8e93; font-size: 13px; font-weight: 600; text-transform: uppercase; margin: 30px 0 10px 5px; }
+        .section-label { color: #8e8e93; font-size: 13px; font-weight: 600; text-transform: uppercase; margin: 25px 0 15px 5px; letter-spacing: 1px; }
 
-        /* FONT CARDS */
-        .font-card { background: var(--card); padding: 20px; border-radius: 14px; border: 1px solid #333; transition: 0.2s; cursor: pointer; position: relative; }
-        .font-card:active { transform: scale(0.96); background: #2c2c2e; }
-        .font-card b { display: block; font-size: 14px; color: #8e8e93; margin-bottom: 10px; }
-        .font-sample { font-size: 20px; word-break: break-all; }
+        /* GLASS THEME ENGINE */
+        .glass-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .glass-card { height: 110px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: 0.3s; position: relative; }
+        .glass-card:active { transform: scale(0.95); }
+        .glass-card i { font-size: 26px; margin-bottom: 10px; }
+        .glass-card b { font-size: 13px; font-weight: 500; }
+        
+        /* Glass Variants */
+        .g-black { background: rgba(30, 30, 30, 0.7); }
+        .g-yellow { background: rgba(255, 204, 0, 0.15); border-color: rgba(255, 204, 0, 0.3); color: #ffcc00; }
+        .g-green { background: rgba(52, 199, 89, 0.15); border-color: rgba(52, 199, 89, 0.3); color: #34c759; }
+        .g-white { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); color: #eee; }
 
-        /* INSTALL BUTTON */
-        .dl-btn { position: absolute; top: 10px; right: 10px; background: #303032; color: var(--ios-blue); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 12px; cursor: pointer; }
+        /* CARTOON 16K WALLPAPER SCROLL */
+        .wp-scroll { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 15px; scrollbar-width: none; }
+        .wp-item { min-width: 170px; height: 300px; border-radius: 20px; background: #222; border: 1px solid #333; overflow: hidden; position: relative; flex-shrink: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .wp-item img { width: 100%; height: 100%; object-fit: cover; }
+        .dl-tag { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.7); color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 10px; font-weight: bold; border: 0.5px solid rgba(255,255,255,0.3); }
 
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #121212; display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #333; }
+        .btn-action { background: var(--ios-blue); color: white; border: none; padding: 15px; border-radius: 30px; font-weight: bold; width: 100%; margin-top: 15px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* NAVIGATION */
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(15px); display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #222; z-index: 1000; }
         .nav-item { color: #8e8e93; font-size: 10px; text-align: center; text-decoration: none; }
-        .nav-item i { font-size: 22px; color: var(--ios-blue); margin-bottom: 5px; }
+        .nav-item.active { color: var(--ios-blue); }
+        .nav-item i { font-size: 24px; margin-bottom: 5px; }
     </style>
 </head>
 <body>
 
-    <div class="preview-sticky">
-        <input type="text" id="test-input" placeholder="Type to test font..." oninput="syncText()">
-        <div id="main-preview">Margaret OS</div>
+    <div class="header">
+        <h1>ORIXA glassOS</h1>
+        <p>Unwind Your Mind • Heal Your Body</p>
     </div>
 
     <div class="container">
         
-        <div class="section-label">System & Professional</div>
-        <div class="grid">
-            <div class="font-card" onclick="applyFont('Inter')"><b>Inter UI</b><span class="font-sample" style="font-family:'Inter'">Modern Screen</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Montserrat')"><b>Montserrat</b><span class="font-sample" style="font-family:'Montserrat'">Geometric</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Poppins')"><b>Poppins</b><span class="font-sample" style="font-family:'Poppins'">Friendly</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Bebas Neue')"><b>Bebas Neue</b><span class="font-sample" style="font-family:'Bebas Neue'">IMPACT BOLD</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
+        <div class="section-label">Glass Theme Selection</div>
+        <div class="glass-grid">
+            <div class="glass-card g-black" onclick="dl('Black_Glass_Theme')">
+                <i class="fas fa-adjust"></i><b>Black Glass</b>
+            </div>
+            <div class="glass-card g-yellow" onclick="dl('Yellow_Glass_Theme')">
+                <i class="fas fa-sun"></i><b>Yellow Glass</b>
+            </div>
+            <div class="glass-card g-green" onclick="dl('Green_Glass_Theme')">
+                <i class="fas fa-leaf"></i><b>Green Glass</b>
+            </div>
+            <div class="glass-card g-white" onclick="dl('White_Glass_Theme')">
+                <i class="fas fa-circle-notch"></i><b>White Glass</b>
+            </div>
         </div>
 
-        <div class="section-label">Design & Luxury</div>
-        <div class="grid">
-            <div class="font-card" onclick="applyFont('Playfair Display')"><b>Playfair</b><span class="font-sample" style="font-family:'Playfair Display'">Elegant Style</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Oswald')"><b>Oswald</b><span class="font-sample" style="font-family:'Oswald'">Narrow Tech</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
+        <div class="section-label">Cartoon 16K Wallpapers</div>
+        <div class="wp-scroll">
+            <div class="wp-item" onclick="saveWp('https://images.unsplash.com/photo-1635334122041-995c6439446e?q=80&w=1200')">
+                <img src="https://images.unsplash.com/photo-1635334122041-995c6439446e?q=80&w=500">
+                <span class="dl-tag">BLACK 16K</span>
+            </div>
+            <div class="wp-item" onclick="saveWp('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=1200')">
+                <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=500">
+                <span class="dl-tag">GREEN 16K</span>
+            </div>
+            <div class="wp-item" onclick="saveWp('https://images.unsplash.com/photo-1620206343767-7da98185edd4?q=80&w=1200')">
+                <img src="https://images.unsplash.com/photo-1620206343767-7da98185edd4?q=80&w=500">
+                <span class="dl-tag">YELLOW 16K</span>
+            </div>
         </div>
 
-        <div class="section-label">Handwriting & Creative</div>
-        <div class="grid">
-            <div class="font-card" onclick="applyFont('Dancing Script')"><b>Dancing</b><span class="font-sample" style="font-family:'Dancing Script'">Flowing Ink</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Indie Flower')"><b>Indie Flower</b><span class="font-sample" style="font-family:'Indie Flower'">Pencil Note</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Sacramento')"><b>Sacramento</b><span class="font-sample" style="font-family:'Sacramento'">Fine Mono</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-            <div class="font-card" onclick="applyFont('Shadows Into Light')"><b>Shadows</b><span class="font-sample" style="font-family:'Shadows Into Light'">Marker Pen</span><button class="dl-btn"><i class="fas fa-download"></i></button></div>
-        </div>
-
-        <div class="section-label">iOS 18 Theme</div>
-        <div style="background:var(--card); border-radius:14px; padding:20px; text-align:center;">
-             <p style="font-size:14px;">iOS 18 Master Wallpaper Pack</p>
-             <button class="btn-confirm" style="background:var(--ios-blue); color:white; border:none; padding:10px 20px; border-radius:20px;" onclick="location.href='https://images.unsplash.com/photo-1620206343767-7da98185edd4?dl=ios18.jpg'">DOWNLOAD 4K PACK</button>
+        <div class="section-label">System Typography</div>
+        <div style="background:var(--card); padding:25px; border-radius:20px; border:1px solid #333; text-align:center;">
+            <p style="margin:0 0 15px 0; font-size:16px; color:#eee; font-weight:bold;">Apple San Francisco Pro</p>
+            <button class="btn-action" onclick="location.href='https://github.com/AppleDesignResources/SanFranciscoFont/raw/master/San-Francisco-Pro-Fonts/SF-Pro-Display-Regular.otf'">INSTALL FONT</button>
         </div>
 
     </div>
 
     <div class="bottom-nav">
-        <a href="#" class="nav-item"><i class="fas fa-font"></i><br>FONTS</a>
-        <a href="#" class="nav-item" onclick="alert('Launching Theme Engine...')"><i class="fas fa-palette"></i><br>THEMES</a>
-        <a href="#" class="nav-item" onclick="alert('Opening Wallpaper Gallery...')"><i class="fas fa-image"></i><br>WALLS</a>
+        <div class="nav-item active"><i class="fas fa-th-large"></i><br>LAUNCHER</div>
+        <div class="nav-item"><i class="fas fa-images"></i><br>WALLS</div>
+        <div class="nav-item"><i class="fas fa-sliders-h"></i><br>CUSTOM</div>
     </div>
 
 <script>
-    function syncText() {
-        const input = document.getElementById('test-input').value;
-        document.getElementById('main-preview').innerText = input || "Margaret OS";
+    function dl(item) {
+        alert("Initializing " + item + " configuration...\n\nOnce the download finishes, use your ORIXA LAUNCHER settings to apply the glass skin.");
+        // Direct link to assets
+        window.location.href = "https://github.com/AppleDesignResources/SanFranciscoFont/raw/master/San-Francisco-Pro-Fonts/SF-Pro-Display-Bold.otf";
     }
 
-    function applyFont(fontName) {
-        document.getElementById('main-preview').style.fontFamily = fontName;
-        // Instruction for the user
-        console.log("Selected: " + fontName);
+    function saveWp(url) {
+        alert("Opening High-Resolution Wallpaper. Long-press the image to save it to your phone gallery.");
+        window.location.href = url;
     }
-
-    // Handle Download Clicks
-    document.querySelectorAll('.dl-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            alert("Starting Download of font file.\n\nReminder: After download, use zFont 3 to apply this as your phone's default system font.");
-        });
-    });
 </script>
 
 </body>
